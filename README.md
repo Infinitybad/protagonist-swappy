@@ -6,7 +6,7 @@ Play the game with **any story character in place of Lucia or Jason**: their own
 
 It is **one file you drop in**. It works with the **official Darner**, with **CNF** (larp) and with **VODKA**, and has its own menu on **F5** (or a key of your choice).
 
-![Vicki and Raul in a story scene, with the mod's F5 menu open](images/vicki-and-raul-story-scene.jpg)
+![Lucia playing as Vicki in a story scene, with the alpha 2.3 F5 menu open](images/vicki-story-scene-with-menu-2.3.jpg)
 
 **Works with:** the Xbox version of the game, **1.0.2.1** only. No game files are included; you need your own copy.
 
@@ -40,10 +40,14 @@ Each character comes with their own outfits, from 9 for Mandy to 45 for Cal and 
 
 ## Screenshots
 
-All taken in the game with the mod, in its own story scenes and gameplay. They show the menu of earlier versions; alpha 2.0's menu is new.
+All taken in the game with the mod, in its own story scenes and gameplay. The first three show alpha 2.3 and its smaller menu; the others show earlier versions and their menus.
 
 | | |
 |---|---|
+| ![Lucia as Vicki and Jason as Raul in a park, in gameplay](images/vicki-and-raul-park-gameplay.jpg) | ![Lucia as Vicki with Jason in a story scene, with the F5 menu open](images/vicki-and-jason-story-scene.jpg) |
+| Vicki and Raul in the open world | Vicki and Jason in a story scene, with the alpha 2.3 menu |
+| ![Lucia as Vicki with Jason, close up in a story scene](images/vicki-and-jason-close-up.jpg) | ![Vicki and Raul in a story scene, with an earlier F5 menu open](images/vicki-and-raul-story-scene.jpg) |
+| Vicki and Jason, close up in a story scene | Vicki and Raul in a story scene, with an earlier menu |
 | ![Raul in place of Jason, in gameplay](images/raul-gameplay.jpg) | ![Raul and Vicki in the open world, with the F5 menu open](images/raul-and-vicki-open-world.jpg) |
 | Raul in place of Jason, in gameplay | Raul and Vicki in the open world, with the F5 menu |
 
