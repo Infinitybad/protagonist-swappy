@@ -1,4 +1,4 @@
-# Protagonist Swap Mod — Alpha 2.2
+# Protagonist Swap Mod — Alpha 2.3
 
 Play the game with **any story character in place of Lucia or Jason**: their own face, body, hair and outfits, with the protagonist's moves, phone, missions and cutscenes unchanged.
 
@@ -49,7 +49,7 @@ All taken in the game with the mod, in its own story scenes and gameplay. They s
 
 ## Install
 
-Download `ProtagonistSwapMod-alpha2.2.zip` from the Releases page and **unzip the whole thing**.
+Download `ProtagonistSwapMod-alpha2.3.zip` from the Releases page and **unzip the whole thing**.
 
 **CNF (larp):** drag your CNF folder onto **`Install for CNF.cmd`**. (Or double-click it and paste the folder's path.)
 
@@ -160,6 +160,10 @@ A save made as another character keeps that character's clothes as the protagoni
 - **With their own body, the game's wardrobe is not used** (see "Their own body"). Dress the character from the Outfit row in F5.
 - **After switching between Lucia and Jason** with their own body on both, if a bar looks wrong, save and load once.
 - **A change of Body or Moves applies after a load**, not at once.
+
+## New in alpha 2.3
+
+- **A smaller menu:** about two thirds of the width it was, with smaller names, tucked into the top-left corner so it covers less of the scene. A long help line now wraps onto a second line.
 
 ## New in alpha 2.2
 

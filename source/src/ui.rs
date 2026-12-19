@@ -90,7 +90,7 @@ const ACCENT: u32 = rgb(0xE0, 0x38, 0x7F);
 const CAUTION: u32 = rgb(0xD9, 0xA0, 0x5B);
 
 // The measures, all on a 4 px grid.
-const WIDTH: i32 = 560;
+const WIDTH: i32 = 400;
 const HEAD_H: i32 = 48;
 const EDGE: i32 = 20;
 /// A card: 8 px from the window's edge, 4 px of padding, its rows 12 px further in.
@@ -98,9 +98,9 @@ const CARD_X: i32 = 8;
 const CARD_W: i32 = WIDTH - 2 * CARD_X;
 const ITEM_X: i32 = CARD_X + 4;
 const ITEM_W: i32 = CARD_W - 8;
-const ROLE_H: i32 = 76;
+const ROLE_H: i32 = 60;
 const ROW_H: i32 = 32;
-const FOOT_H: i32 = 76;
+const FOOT_H: i32 = 93;
 const PICK_ROWS: usize = 10;
 const PICK_TOP: i32 = HEAD_H + 12 + 36 + 4;
 const PICK_HEIGHT: i32 = PICK_TOP + PICK_ROWS as i32 * ROW_H + 4 + 44;
@@ -583,7 +583,7 @@ unsafe fn paint(hwnd: HWND) {
     };
     let d = Draw {
         dc,
-        name: font("Bahnschrift SemiCondensed", 28, 600),
+        name: font("Bahnschrift SemiCondensed", 23, 600),
         normal: font("Segoe UI", 14, 400),
         note: font("Segoe UI", 13, 400),
         small: font("Segoe UI", 12, 400),
@@ -692,11 +692,11 @@ unsafe fn paint(hwnd: HWND) {
                         d.chosen(*r);
                     }
                     let inner = RECT { left: r.left + 12, top: r.top, right: r.right - 12, bottom: r.bottom };
-                    d.text(RECT { top: r.top + 12, bottom: r.top + 28, ..inner }, At::Left, name, MUTED, d.small);
-                    d.text(RECT { top: r.top + 32, bottom: r.top + 64, ..inner }, At::Left, &value, TEXT, d.name);
+                    d.text(RECT { top: r.top + 8, bottom: r.top + 24, ..inner }, At::Left, name, MUTED, d.small);
+                    d.text(RECT { top: r.top + 25, bottom: r.top + 53, ..inner }, At::Left, &value, TEXT, d.name);
                     // At the right, on the name's line: what there is to say of the character,
                     // or, when this is the place chosen, how to change it.
-                    let side = RECT { top: r.top + 40, bottom: r.top + 60, ..inner };
+                    let side = RECT { top: r.top + 29, bottom: r.top + 49, ..inner };
                     let note = plays_note(*lead);
                     if !note.is_empty() {
                         d.text(side, At::Right, note, CAUTION, d.small);
@@ -708,8 +708,25 @@ unsafe fn paint(hwnd: HWND) {
             }
         }
         let top = places.last().map_or(HEAD_H, |p| p.1.bottom) + 4 + 8;
-        d.text(RECT { left: EDGE, top, right: WIDTH - EDGE, bottom: top + 20 }, At::Left, &item_help(places[at].0), SECOND, d.note);
-        let y = top + 32;
+        // The narrower menu (400 wide, 2026-12-18) wraps a long help line onto a second line.
+        let help = item_help(places[at].0);
+        let (mut first, mut second) = (String::new(), String::new());
+        for word in help.split(' ') {
+            let line = if second.is_empty() && first.is_empty() { word.to_string() } else { format!("{first} {word}") };
+            if second.is_empty() && d.size(&line, d.note).0 <= WIDTH - 2 * EDGE {
+                first = line;
+            } else if second.is_empty() {
+                second = word.to_string();
+            } else {
+                second = format!("{second} {word}");
+            }
+        }
+        d.text(RECT { left: EDGE, top, right: WIDTH - EDGE, bottom: top + 20 }, At::Left, &first, SECOND, d.note);
+        let wrapped = if second.is_empty() { 0 } else { 17 };
+        if wrapped > 0 {
+            d.text(RECT { left: EDGE, top: top + 17, right: WIDTH - EDGE, bottom: top + 37 }, At::Left, &second, SECOND, d.note);
+        }
+        let y = top + 32 + wrapped;
         let mut x = EDGE;
         x = d.hint(x, y, &if pad { vec!["D-pad"] } else { vec!["\u{2191}", "\u{2193}"] }, "Move");
         match places[at].0 {
@@ -1067,7 +1084,7 @@ pub fn run() {
         let want = OPEN.load(Relaxed) && front;
         if want {
             let game = game_window();
-            let mut p = POINT { x: 40, y: 40 };
+            let mut p = POINT { x: 12, y: 12 };
             if !game.is_null() {
                 unsafe { ClientToScreen(game, &mut p) };
             }
